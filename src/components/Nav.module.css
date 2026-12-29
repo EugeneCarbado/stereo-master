@@ -1,0 +1,43 @@
+.nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  /* Nunito's capitals start 0.124em below the top of a 1-line box; the design
+     puts them 16px from the top of the page. */
+  padding: calc(17px - 0.124em) var(--edge) 0;
+  height: calc(16px + var(--nav-size));
+  font-size: var(--nav-size);
+  line-height: 1;
+  text-transform: uppercase;
+  filter: blur(calc(0.27px * var(--glow)));
+  text-shadow:
+    0 0 calc(4.2px * var(--glow)) rgb(255 46 38),
+    0 0 calc(18px * var(--glow)) rgb(255 26 20 / 0.65),
+    0 0 calc(42px * var(--glow)) rgb(255 13 13 / 0.3);
+}
+
+.nav a {
+  position: relative;
+  text-decoration: none;
+}
+
+.current::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1.045em;
+  height: 0.15em;
+  border-radius: 1em;
+  background: var(--red);
+  box-shadow:
+    0 0 calc(4.2px * var(--glow)) rgb(255 46 38),
+    0 0 calc(18px * var(--glow)) rgb(255 26 20 / 0.65);
+}
+
+@media (max-width: 1099px) {
+  .current::after {
+    top: 1.005em;
+  }
+}

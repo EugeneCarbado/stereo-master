@@ -1,0 +1,42 @@
+.contact {
+  --top: 404;
+}
+
+.list {
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.364;
+  text-align: center;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.27em;
+  min-height: 44px;
+}
+
+.email {
+  text-decoration: none;
+}
+
+@media (max-width: 1099px) {
+  .contact {
+    --top: 300;
+  }
+}
+
+@media (max-width: 599px) {
+  .contact {
+    --top: 206;
+  }
+
+  .list {
+    font-size: 13px;
+  }
+
+  .list li {
+    min-height: 40px;
+  }
+}

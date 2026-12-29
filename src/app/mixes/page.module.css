@@ -1,0 +1,16 @@
+.mixes {
+  --top: 400;
+}
+
+@media (max-width: 1099px) {
+  .mixes {
+    --top: 290;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 599px) {
+  .mixes {
+    --top: 197;
+  }
+}

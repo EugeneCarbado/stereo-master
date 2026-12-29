@@ -1,0 +1,222 @@
+.artwork {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--background);
+  pointer-events: none;
+  user-select: none;
+  /* Frame height, for placing shapes on the home page. */
+  --fh: 1024;
+  --dust: url("/art/dust-desktop.svg");
+  --lines: url("/art/lines.png");
+  --lines-size: 4px 5px;
+  --star: url("/art/star.svg");
+  --star-inset: -8.25% -6.16% 0;
+  --sparkle: url("/art/sparkle-desktop.svg");
+  --sparkle-inset: -14.44%;
+}
+
+/* Home fills the window, so the artwork scales to whichever side is tighter. */
+.home {
+  --u: min(calc(100vw / 1440), calc(100svh / 1024));
+}
+
+.print,
+.glow,
+.lines,
+.dust {
+  position: absolute;
+  inset: 0;
+}
+
+.print {
+  filter: url("#print");
+}
+
+.glow {
+  filter: blur(3px);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+.lines {
+  -webkit-mask: var(--lines) 0 0 / var(--lines-size) repeat;
+  mask: var(--lines) 0 0 / var(--lines-size) repeat;
+}
+
+.dust {
+  background: var(--dust) 0 0 repeat;
+}
+
+/* Shapes: --x is % across the page, --y and --s are design pixels, --r degrees. */
+.shape {
+  --x: var(--dx);
+  --y: var(--dy);
+  --s: var(--ds);
+  --r: var(--dr);
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  transform: translate(-50%, -50%) rotate(calc(var(--r) * 1deg));
+}
+
+.home .shape {
+  top: calc(var(--y) / var(--fh) * 100%);
+}
+
+.inner .shape {
+  top: calc(var(--y) * var(--u));
+}
+
+.inner .corner {
+  top: auto;
+  bottom: calc(var(--y) * var(--u));
+  transform: translate(-50%, 50%);
+}
+
+.star,
+.sparkle {
+  width: calc(var(--s) * var(--u));
+  height: calc(var(--s) * var(--u));
+}
+
+.star::before,
+.sparkle::before,
+.sparkle::after {
+  content: "";
+  position: absolute;
+}
+
+.star::before {
+  inset: var(--star-inset);
+  background: var(--star) center / 100% 100% no-repeat;
+}
+
+.sparkle::before {
+  inset: var(--sparkle-inset);
+  background: var(--sparkle) center / 100% 100% no-repeat;
+}
+
+.sparkle::after {
+  inset: 36.5%;
+  background: url("/art/sparkle-core.svg") center / 100% 100% no-repeat;
+}
+
+.title,
+.subtitle {
+  --g: calc(var(--glow) * var(--u));
+  font-size: calc(var(--s) * var(--u));
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Titles climb 13 degrees while the letters stay upright. */
+.title {
+  --slant: matrix(0.97437, -0.22495, 0, 1, 0, 0);
+  transform: translate(-50%, -50%) var(--slant);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  /* No blur here, unlike the design's 0.6px: at some sizes Chrome drops the
+     letters when a filter, a text shadow and a slant are combined. */
+  text-shadow:
+    0 0 calc(7 * var(--g)) rgb(255 46 38),
+    0 0 calc(30 * var(--g)) rgb(255 26 20 / 0.65),
+    0 0 calc(70 * var(--g)) rgb(255 13 13 / 0.3);
+}
+
+.title span,
+.subtitle span {
+  display: block;
+}
+
+/* STEREO / MASTER, centred as a pair. */
+.home .title {
+  width: 4.69em;
+  height: 1.758em;
+}
+
+.home .title span + span {
+  margin: -0.04em 0 0 0.55em;
+}
+
+/* One-word titles are placed by their top-left corner. */
+.inner .title {
+  transform: var(--slant);
+  transform-origin: 0 0;
+}
+
+.subtitle {
+  width: 6.625em;
+  height: 2.96em;
+  line-height: 0.95;
+  filter: blur(calc(0.27 * var(--g)));
+  text-shadow:
+    0 0 calc(4.2 * var(--g)) rgb(255 46 38),
+    0 0 calc(18 * var(--g)) rgb(255 26 20 / 0.65),
+    0 0 calc(42 * var(--g)) rgb(255 13 13 / 0.3);
+}
+
+.subtitle span {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.subtitle span:nth-child(2) {
+  left: 0.685em;
+  top: 0.876em;
+}
+
+.subtitle span:nth-child(3) {
+  left: 0.975em;
+  top: 1.165em;
+  font-family: var(--font-yellowtail), cursive;
+  font-size: 1.4em;
+  font-weight: 400;
+  text-transform: none;
+}
+
+@media (max-width: 1099px) {
+  .artwork {
+    --fh: 1194;
+    --dust: url("/art/dust-tablet.svg");
+    --sparkle: url("/art/sparkle-tablet.svg");
+    --sparkle-inset: -21.1%;
+  }
+
+  .home {
+    --u: min(calc(100vw / 834), calc(100svh / 1194));
+  }
+
+  .shape {
+    --x: var(--tx);
+    --y: var(--ty);
+    --s: var(--ts);
+    --r: var(--tr);
+  }
+}
+
+@media (max-width: 599px) {
+  .artwork {
+    --fh: 844;
+    --dust: url("/art/dust-mobile.svg");
+    --lines: url("/art/lines-mobile.png");
+    --lines-size: 4px 4px;
+    --star: url("/art/star-mobile.svg");
+    --star-inset: -9.89% -7.79% -1.71%;
+    --sparkle: url("/art/sparkle-mobile.svg");
+    --sparkle-inset: -28.72%;
+  }
+
+  .home {
+    --u: min(calc(100vw / 390), calc(100svh / 844));
+  }
+
+  .shape {
+    --x: var(--mx);
+    --y: var(--my);
+    --s: var(--ms);
+    --r: var(--mr);
+  }
+}
