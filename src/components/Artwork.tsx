@@ -20,6 +20,7 @@ function toVars(frames: Frames<Shape>): CSSProperties {
 /**
  * The red line artwork behind each page. As in the Figma file, it is drawn
  * twice: once with the line and print effects, then again as a blurred glow.
+ * On phones, "all night" is taken out of both and drawn solid on top.
  */
 export default function Artwork({ name }: { name: ArtworkName }) {
   const { title, subtitle, stars, sparkles, cornerSparkle } = artwork[name];
@@ -49,7 +50,7 @@ export default function Artwork({ name }: { name: ArtworkName }) {
         <div className={`${styles.shape} ${styles.subtitle}`} style={toVars(subtitle)}>
           <span>Disco, Italo</span>
           <span>&amp; Beyond</span>
-          <span>all night</span>
+          <span className={styles.night}>all night</span>
         </div>
       )}
     </div>
@@ -59,6 +60,14 @@ export default function Artwork({ name }: { name: ArtworkName }) {
     <div className={`${styles.artwork} ${home ? styles.home : styles.inner}`} aria-hidden="true">
       <div className={styles.print}>{scene}</div>
       <div className={styles.glow}>{scene}</div>
+      {/* On phones the line effect makes "all night" unreadable, so it is drawn solid. */}
+      {subtitle && (
+        <div className={styles.solid}>
+          <div className={`${styles.shape} ${styles.subtitle}`} style={toVars(subtitle)}>
+            <span className={styles.night}>all night</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

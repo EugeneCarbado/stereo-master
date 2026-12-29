@@ -24,6 +24,7 @@
 
 .print,
 .glow,
+.solid,
 .lines,
 .dust {
   position: absolute;
@@ -43,6 +44,10 @@
 .lines {
   -webkit-mask: var(--lines) 0 0 / var(--lines-size) repeat;
   mask: var(--lines) 0 0 / var(--lines-size) repeat;
+}
+
+.solid {
+  display: none;
 }
 
 .dust {
@@ -168,7 +173,7 @@
   top: 0.876em;
 }
 
-.subtitle span:nth-child(3) {
+.subtitle .night {
   left: 0.975em;
   top: 1.165em;
   font-family: var(--font-yellowtail), cursive;
@@ -218,5 +223,28 @@
     --y: var(--my);
     --s: var(--ms);
     --r: var(--mr);
+  }
+}
+
+/* Phones, upright or sideways: "all night" is solid and a little larger. */
+@media (max-width: 599px), (max-height: 500px) {
+  .lines .night {
+    visibility: hidden;
+  }
+
+  .solid {
+    display: block;
+  }
+
+  .solid .subtitle {
+    filter: none;
+    color: var(--red);
+    text-shadow: 0 0 calc(10 * var(--u)) rgb(255 26 20 / 0.55);
+  }
+
+  .solid .night {
+    left: 0.68em;
+    top: 1.08em;
+    font-size: 1.75em;
   }
 }
