@@ -43,7 +43,7 @@ function Section({ heading, rows, start }: { heading: string; rows: Gig[]; start
         </th>
       </tr>
       {rows.map((gig, i) => (
-        <tr key={`${gig.date} ${gig.venue}`} className={styles.gig} style={order(start + i + 1)}>
+        <tr key={`${gig.date} ${gig.venue}`} style={order(start + i + 1)}>
           <td>
             <time dateTime={gig.date.endsWith("-00") ? gig.date.slice(0, 7) : gig.date}>
               {formatDate(gig.date)}
