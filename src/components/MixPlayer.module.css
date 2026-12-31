@@ -54,7 +54,6 @@
   min-height: 44px;
   font-weight: 700;
   text-align: left;
-  text-shadow: inherit;
   cursor: pointer;
 }
 
@@ -89,19 +88,7 @@
   transform-origin: bottom;
 }
 
-/* Rows appear one after another, and light up on hover. */
-@media (hover: hover) {
-  .row td {
-    transition: background 0.15s, color 0.15s, text-shadow 0.15s;
-  }
-
-  .row:hover td {
-    background: #4a0808;
-    color: #ff8178;
-    text-shadow: 0 0 12px var(--red);
-  }
-}
-
+/* Rows appear one after another. */
 @media (prefers-reduced-motion: no-preference) {
   .table tbody tr {
     animation: appear 0.45s calc(var(--i) * 0.09s + 0.25s) ease-out backwards;

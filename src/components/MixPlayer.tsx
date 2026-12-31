@@ -71,7 +71,7 @@ export default function MixPlayer({ mixes }: { mixes: Mix[] }) {
         </thead>
         <tbody>
           {mixes.map((item, i) => (
-            <tr key={item.url} className={styles.row} style={{ "--i": i } as CSSProperties}>
+            <tr key={item.url} style={{ "--i": i } as CSSProperties}>
               <td>{item.date}</td>
               <td>
                 <button
