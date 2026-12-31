@@ -1,6 +1,7 @@
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 448px;
+  align-items: start;
   gap: 48px;
 }
 
@@ -13,84 +14,123 @@
   background: #170304;
 }
 
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  list-style: none;
+/* Matches the Gigs table. */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: #000;
+  font-size: 16px;
+  line-height: 1.364;
+}
+
+.table th,
+.table td {
+  height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--red);
+  font-weight: 700;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.table td {
+  height: 64px;
+}
+
+.table th {
+  font-weight: 800;
+}
+
+.table th:first-child {
+  width: 134px;
 }
 
 .mix {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
-  min-height: 108px;
-  padding: 8px 18px;
-  border: 2px solid rgb(255 26 26 / 0.55);
-  border-radius: 6px;
-  background: rgb(8 8 9 / 0.9);
-  line-height: 1.364;
+  min-height: 44px;
+  font-weight: 700;
   text-align: left;
+  text-shadow: inherit;
   cursor: pointer;
 }
 
-.mix:hover {
-  border-color: var(--red);
-}
-
 .mix[aria-pressed="true"] {
-  background: var(--red);
-  color: #000;
   cursor: default;
-}
-
-.number {
-  flex: none;
-  font-size: 28px;
-  font-weight: 900;
 }
 
 .cover {
   flex: none;
-  border-radius: 4px;
   object-fit: cover;
 }
 
-.text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.titleRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: 10px;
-}
-
-.title {
-  font-size: 23px;
-  text-transform: uppercase;
-}
-
 .repost {
-  padding: 2px 7px;
-  border: 1.5px solid currentColor;
-  border-radius: 4px;
-  font-size: 12px;
-  text-transform: uppercase;
+  display: block;
 }
 
-.details {
-  color: #dbdbdb;
-  font-size: 17px;
+/* Sound bars on the mix that's playing. */
+.bars {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+  margin-left: auto;
 }
 
-.mix[aria-pressed="true"] .details {
-  color: inherit;
+.bars i {
+  width: 4px;
+  height: 100%;
+  background: var(--red);
+  transform: scaleY(0.5);
+  transform-origin: bottom;
+}
+
+/* Rows appear one after another, and light up on hover. */
+@media (hover: hover) {
+  .row td {
+    transition: background 0.15s, color 0.15s, text-shadow 0.15s;
+  }
+
+  .row:hover td {
+    background: #4a0808;
+    color: #ff8178;
+    text-shadow: 0 0 12px var(--red);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .table tbody tr {
+    animation: appear 0.45s calc(var(--i) * 0.09s + 0.25s) ease-out backwards;
+  }
+
+  .bars i {
+    animation: bounce 0.9s ease-in-out infinite alternate;
+  }
+
+  .bars i:nth-child(2) {
+    animation-duration: 0.62s;
+  }
+
+  .bars i:nth-child(3) {
+    animation-duration: 0.78s;
+  }
+
+  .bars i:nth-child(4) {
+    animation-duration: 0.52s;
+  }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateX(-24px); }
+}
+
+@keyframes bounce {
+  from { transform: scaleY(0.2); }
+  to { transform: scaleY(1); }
 }
 
 @media (max-width: 1099px) {
@@ -103,25 +143,13 @@
     height: 360px;
   }
 
-  .list {
-    gap: 18px;
+  .table th,
+  .table td {
+    padding: 8px 14px;
   }
 
-  .mix {
-    gap: 16px;
-    min-height: 96px;
-  }
-
-  .number {
-    font-size: 26px;
-  }
-
-  .title {
-    font-size: 22px;
-  }
-
-  .details {
-    font-size: 16px;
+  .table th:first-child {
+    width: 150px;
   }
 }
 
@@ -134,34 +162,34 @@
     height: 238px;
   }
 
-  .list {
-    gap: 12px;
+  .table {
+    font-size: 13px;
+  }
+
+  .table th,
+  .table td {
+    padding: 8px 10px;
+  }
+
+  .table th {
+    height: 40px;
+  }
+
+  .table td {
+    height: 56px;
   }
 
   .mix {
-    gap: 11px;
-    min-height: 74px;
-    padding: 7px 12px;
+    gap: 10px;
+    min-height: 40px;
   }
 
-  .number {
-    font-size: 20px;
+  .cover {
+    width: 38px;
+    height: 38px;
   }
 
-  .titleRow {
-    column-gap: 6px;
-  }
-
-  .title {
-    font-size: 17px;
-  }
-
-  .repost {
-    padding: 2px 4px;
-    font-size: 9px;
-  }
-
-  .details {
-    font-size: 13px;
+  .table th:first-child {
+    width: 102px;
   }
 }

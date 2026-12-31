@@ -9,8 +9,11 @@
   /* Frame height, for placing shapes on the home page. */
   --fh: 1024;
   --dust: url("/art/dust-desktop.svg");
-  --lines: url("/art/lines.png");
-  --lines-size: 4px 5px;
+  /* One repeat of the dust, for drifting it without a jump. */
+  --dust-w: 1440px;
+  --dust-h: 1024px;
+  --gaps: url("/art/lines-gaps.png");
+  --gaps-size: 4px 5px;
   --star: url("/art/star.svg");
   --star-inset: -8.25% -6.16% 0;
   --sparkle: url("/art/sparkle-desktop.svg");
@@ -24,6 +27,7 @@
 
 .print,
 .glow,
+.texture,
 .solid,
 .lines,
 .dust {
@@ -31,19 +35,30 @@
   inset: 0;
 }
 
-.print {
-  filter: url("#print");
+/* The dark gaps between the lines, with faint speckles of grain over the ink. */
+.texture {
+  background:
+    url("/art/grain.png") 0 0 repeat,
+    var(--gaps) 0 0 / var(--gaps-size) repeat;
 }
 
 .glow {
-  filter: blur(3px);
   mix-blend-mode: screen;
-  opacity: 0.85;
+  opacity: 0.5;
 }
 
-.lines {
-  -webkit-mask: var(--lines) 0 0 / var(--lines-size) repeat;
-  mask: var(--lines) 0 0 / var(--lines-size) repeat;
+/* Each shape has its own blur, which the browser can keep while it moves. */
+.glow .star > i,
+.glow .sparkle > i,
+.glow .text,
+.glow .subtitle {
+  filter: blur(3px);
+}
+
+.glow .dust,
+.glow .roll,
+.glow .halo {
+  display: none;
 }
 
 .solid {
@@ -51,6 +66,8 @@
 }
 
 .dust {
+  right: calc(-1 * var(--dust-w));
+  bottom: calc(-1 * var(--dust-h));
   background: var(--dust) 0 0 repeat;
 }
 
@@ -85,24 +102,26 @@
   height: calc(var(--s) * var(--u));
 }
 
-.star::before,
-.sparkle::before,
-.sparkle::after {
+.star > i,
+.sparkle > i,
+.sparkle > i::before,
+.sparkle > i::after {
   content: "";
   position: absolute;
+  inset: 0;
 }
 
-.star::before {
+.star > i {
   inset: var(--star-inset);
   background: var(--star) center / 100% 100% no-repeat;
 }
 
-.sparkle::before {
+.sparkle > i::before {
   inset: var(--sparkle-inset);
   background: var(--sparkle) center / 100% 100% no-repeat;
 }
 
-.sparkle::after {
+.sparkle > i::after {
   inset: 36.5%;
   background: url("/art/sparkle-core.svg") center / 100% 100% no-repeat;
 }
@@ -133,6 +152,17 @@
 .title span,
 .subtitle span {
   display: block;
+}
+
+/* A brighter glow behind the title, only seen when it pulses. */
+.halo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  color: transparent;
+  text-shadow:
+    0 0 calc(16 * var(--g)) rgb(255 60 45 / 0.95),
+    0 0 calc(60 * var(--g)) rgb(255 26 20 / 0.85);
 }
 
 /* STEREO / MASTER, centred as a pair. */
@@ -186,6 +216,8 @@
   .artwork {
     --fh: 1194;
     --dust: url("/art/dust-tablet.svg");
+    --dust-w: 834px;
+    --dust-h: 1194px;
     --sparkle: url("/art/sparkle-tablet.svg");
     --sparkle-inset: -21.1%;
   }
@@ -206,8 +238,10 @@
   .artwork {
     --fh: 844;
     --dust: url("/art/dust-mobile.svg");
-    --lines: url("/art/lines-mobile.png");
-    --lines-size: 4px 4px;
+    --dust-w: 390px;
+    --dust-h: 844px;
+    --gaps: url("/art/lines-mobile-gaps.png");
+    --gaps-size: 4px 4px;
     --star: url("/art/star-mobile.svg");
     --star-inset: -9.89% -7.79% -1.71%;
     --sparkle: url("/art/sparkle-mobile.svg");
@@ -247,4 +281,110 @@
     top: 1.08em;
     font-size: 1.75em;
   }
+}
+
+/* The TV band that rolls down the screen. Hidden unless it is moving. */
+.roll {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 40%;
+  opacity: 0;
+  background: linear-gradient(
+    transparent,
+    rgb(255 120 110 / 0.07) 60%,
+    rgb(255 170 165 / 0.09) 80%,
+    transparent
+  );
+}
+
+/*
+ * Motion. Visitors who ask for reduced motion get the still artwork above.
+ * Keep the title's flicker under three flashes a second: faster red flashing
+ * can trigger seizures.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .dust,
+  .roll,
+  .halo,
+  .star > i,
+  .sparkle > i {
+    will-change: transform, opacity;
+  }
+
+  /* The title switches on like a neon sign, then pulses slowly. */
+  .text span {
+    animation: strike 1.5s both;
+  }
+
+  .text span + span {
+    animation-delay: 0.45s;
+  }
+
+  .subtitle span {
+    animation: strike 1.3s 1.3s both;
+  }
+
+  .halo {
+    animation: pulse 2s 2.2s ease-in-out infinite;
+  }
+
+  /* Stars pop in one by one, then sway. */
+  .star > i {
+    animation:
+      pop 0.55s calc(var(--i) * 0.13s + 0.2s) cubic-bezier(0.3, 1.7, 0.5, 1) backwards,
+      sway var(--time) calc(var(--i) * 0.13s + 0.75s) ease-in-out infinite;
+  }
+
+  .sparkle > i {
+    animation: twinkle var(--time) var(--wait) ease-in-out infinite;
+  }
+
+  .dust {
+    animation: drift 150s linear infinite;
+  }
+
+  .roll {
+    animation: roll 7s linear infinite;
+  }
+}
+
+@keyframes strike {
+  0%, 18% { opacity: 0; }
+  20% { opacity: 0.85; }
+  32% { opacity: 0.75; }
+  34%, 54% { opacity: 0.12; }
+  56% { opacity: 1; }
+  72% { opacity: 0.95; }
+  74%, 84% { opacity: 0.4; }
+  87%, 100% { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0; }
+  35% { opacity: 1; }
+}
+
+@keyframes pop {
+  from { transform: scale(0) rotate(-70deg); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(7deg); }
+  75% { transform: rotate(-7deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  45% { transform: scale(0.35) rotate(18deg); opacity: 0.15; }
+  70% { transform: scale(1.22); opacity: 1; }
+}
+
+@keyframes drift {
+  to { transform: translate(calc(-1 * var(--dust-w)), calc(-1 * var(--dust-h))); }
+}
+
+@keyframes roll {
+  from { opacity: 1; transform: translateY(-100%); }
+  to { opacity: 1; transform: translateY(300%); }
 }
