@@ -22,6 +22,13 @@
   text-decoration: none;
 }
 
+/* Keeps the links easy to tap now that the text is small. */
+.nav a::before {
+  content: "";
+  position: absolute;
+  inset: -14px -10px;
+}
+
 .current::after {
   content: "";
   position: absolute;
