@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Script from "next/script";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import type { Mix } from "@/data/mixes";
 import styles from "./MixPlayer.module.css";
 
@@ -37,6 +37,8 @@ export default function MixPlayer({ mixes }: { mixes: Mix[] }) {
   const [picked, setPicked] = useState(false);
   const [apiReady, setApiReady] = useState(false);
   const [playing, setPlaying] = useState(false);
+  // Counts visits to the page, so each one gets a fresh player.
+  const [visit, setVisit] = useState(0);
   const mix = mixes[current];
 
   // Follow the player, so the sound bars only move while a mix is playing.
@@ -48,7 +50,18 @@ export default function MixPlayer({ mixes }: { mixes: Mix[] }) {
     widget.bind(PLAY, () => setPlaying(true));
     widget.bind(PAUSE, () => setPlaying(false));
     widget.bind(FINISH, () => setPlaying(false));
-  }, [apiReady, mix.url]);
+  }, [apiReady, mix.url, visit]);
+
+  // Next.js hides a page on leaving it instead of removing it, which would leave the mix
+  // playing. Pausing isn't enough: a player that is still starting up can ignore it, and
+  // going back can reload the frame and autoplay it. So swap in one that stays silent.
+  useLayoutEffect(() => {
+    return () => {
+      setPicked(false);
+      setPlaying(false);
+      setVisit((n) => n + 1);
+    };
+  }, []);
 
   return (
     <div className={styles.layout}>
@@ -56,7 +69,7 @@ export default function MixPlayer({ mixes }: { mixes: Mix[] }) {
       <iframe
         ref={frame}
         // A new key swaps the whole frame, so mixes don't pile up in the back button.
-        key={mix.url}
+        key={`${mix.url} ${visit}`}
         className={styles.widget}
         src={widgetUrl(mix, picked)}
         title={`SoundCloud player: ${mix.title}`}
