@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Artwork from "@/components/Artwork";
 import MixPlayer from "@/components/MixPlayer";
-import { mixes } from "@/data/mixes";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -15,7 +14,7 @@ export default function MixesPage() {
       <Artwork name="mixes" />
       <div className={`content ${styles.mixes}`}>
         <h1 className="visually-hidden">Mixes</h1>
-        <MixPlayer mixes={mixes} />
+        <MixPlayer />
       </div>
     </main>
   );
