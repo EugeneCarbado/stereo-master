@@ -39,13 +39,13 @@ function Section({ heading, rows }: { heading: string; rows: Gig[] }) {
         </th>
       </tr>
       {rows.map((gig) => (
-        <tr key={`${gig.date} ${gig.venue}`}>
+        <tr key={`${gig.date} ${gig.gig}`}>
           <td>
             <time dateTime={gig.date.endsWith("-00") ? gig.date.slice(0, 7) : gig.date}>
               {formatDate(gig.date)}
             </time>
           </td>
-          <td>{gig.event ?? "Stereo Master"} @ {gig.venue}</td>
+          <td>{gig.gig}</td>
         </tr>
       ))}
     </tbody>
