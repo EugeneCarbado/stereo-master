@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
+import type { CSSProperties } from "react";
 import Artwork from "@/components/Artwork";
 import { gigs, type Gig } from "@/data/gigs";
 import styles from "./page.module.css";
@@ -13,6 +14,8 @@ const months = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ];
+
+const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
 function formatDate(date: string) {
   const [year, month, day] = date.split("-");
@@ -29,17 +32,18 @@ function today() {
   }).format(new Date());
 }
 
-function Section({ heading, rows }: { heading: string; rows: Gig[] }) {
+/** `start` is how many rows come before this section, so rows appear in order. */
+function Section({ heading, rows, start }: { heading: string; rows: Gig[]; start: number }) {
   if (rows.length === 0) return null;
   return (
     <tbody>
-      <tr>
+      <tr style={order(start)}>
         <th colSpan={2} scope="rowgroup" className={styles.heading}>
           {heading}
         </th>
       </tr>
-      {rows.map((gig) => (
-        <tr key={`${gig.date} ${gig.gig}`}>
+      {rows.map((gig, i) => (
+        <tr key={`${gig.date} ${gig.gig}`} style={order(start + i + 1)}>
           <td>
             <time dateTime={gig.date.endsWith("-00") ? gig.date.slice(0, 7) : gig.date}>
               {formatDate(gig.date)}
@@ -74,8 +78,8 @@ export default async function GigsPage() {
               <th scope="col">Event</th>
             </tr>
           </thead>
-          <Section heading="Upcoming" rows={upcoming} />
-          <Section heading="Past" rows={past} />
+          <Section heading="Upcoming" rows={upcoming} start={0} />
+          <Section heading="Past" rows={past} start={upcoming.length && upcoming.length + 1} />
         </table>
       </div>
     </main>

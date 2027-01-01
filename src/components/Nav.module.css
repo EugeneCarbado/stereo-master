@@ -43,6 +43,49 @@
     0 0 calc(18px * var(--glow)) rgb(255 26 20 / 0.65);
 }
 
+.nav a:focus-visible {
+  color: #ff6a5e;
+}
+
+@media (hover: hover) {
+  .nav a {
+    transition: color 0.15s, text-shadow 0.15s;
+  }
+
+  .nav a:hover {
+    color: #ff6a5e;
+    text-shadow:
+      0 0 4px #ff8a80,
+      0 0 16px #ff2e26,
+      0 0 38px #ff1a14,
+      0 0 70px #ff0d0d;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .nav a:hover {
+    animation: catch 0.5s;
+  }
+}
+
+/* Flickers once, like a tube catching. */
+@keyframes catch {
+  15%, 35% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+/* The TV static between pages. */
+.static {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
 @media (max-width: 1099px) {
   .current::after {
     top: 1.005em;
