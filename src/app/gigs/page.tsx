@@ -49,7 +49,7 @@ function Section({ heading, rows, start }: { heading: string; rows: Gig[]; start
               {formatDate(gig.date)}
             </time>
           </td>
-          <td>Stereo Master @ {gig.venue}</td>
+          <td>{gig.event ?? "Stereo Master"} @ {gig.venue}</td>
         </tr>
       ))}
     </tbody>
