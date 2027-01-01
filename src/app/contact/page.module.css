@@ -2,19 +2,30 @@
   --top: 404;
 }
 
-.list {
-  list-style: none;
-  font-size: 16px;
-  line-height: 1.364;
-  text-align: center;
-}
-
-.list li {
+.booking {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.27em;
   min-height: 44px;
+  font-size: 16px;
+  line-height: 1.364;
+  text-align: center;
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+  list-style: none;
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 14px;
 }
 
 .email {
@@ -32,11 +43,8 @@
     --top: 206;
   }
 
-  .list {
-    font-size: 13px;
-  }
-
-  .list li {
+  .booking {
     min-height: 40px;
+    font-size: 13px;
   }
 }
