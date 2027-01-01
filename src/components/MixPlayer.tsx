@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useState, useSyncExternalStore } from "react";
 import styles from "./MixPlayer.module.css";
 
 // Given a profile, SoundCloud's player lists its latest tracks, so new mixes appear by themselves.
@@ -18,7 +18,13 @@ const params = new URLSearchParams({
   download: "false",
 });
 
+const isPhone = () => matchMedia("(max-width: 599px)").matches;
+// Nothing to watch: turning a phone round shouldn't reload the player and stop the mix.
+const ignoreChanges = () => () => {};
+
 export default function MixPlayer() {
+  // The server can't know the width, so the player waits for the browser.
+  const phone = useSyncExternalStore(ignoreChanges, isPhone, () => null);
   // Counts visits to the page, so each one gets a fresh player.
   const [visit, setVisit] = useState(0);
 
@@ -28,11 +34,14 @@ export default function MixPlayer() {
     return () => setVisit((n) => n + 1);
   }, []);
 
+  if (phone === null) return <div className={styles.widget} />;
+
   return (
     <iframe
-      key={visit}
+      key={`${visit} ${phone}`}
       className={styles.widget}
-      src={`https://w.soundcloud.com/player/?${params}`}
+      // On phones the cover leaves no room for the mix's title.
+      src={`https://w.soundcloud.com/player/?${params}&show_artwork=${!phone}`}
       title="SoundCloud player: mixes by Stereo Master"
       allow="autoplay; encrypted-media"
     />
